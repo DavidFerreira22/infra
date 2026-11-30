@@ -1,0 +1,19 @@
+grafana:
+  enabled: true
+  service:
+    type: ClusterIP
+  persistence:
+    enabled: false
+
+prometheus:
+  enabled: true
+  service:
+    type: ClusterIP
+  prometheusSpec:
+    retention: 7d
+    storageSpec: {}
+
+alertmanager:
+  enabled: true
+  service:
+    type: ClusterIP
