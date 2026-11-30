@@ -7,7 +7,7 @@ metadata:
     app: nginx
     environment: staging
 spec:
-  replicas: 3
+  replicas: 4
   selector:
     matchLabels:
       app: nginx
@@ -17,6 +17,14 @@ spec:
         app: nginx
         environment: staging
     spec:
+      topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: DoNotSchedule
+        nodeTaintsPolicy: Honor
+        labelSelector:
+          matchLabels:
+            app: nginx
       containers:
         - name: nginx
           image: nginx:stable-alpine
