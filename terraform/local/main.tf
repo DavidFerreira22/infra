@@ -6,6 +6,11 @@ terraform {
       source  = "hashicorp/local"
       version = "~> 2.5"
     }
+
+    kind = {
+      source  = "tehcyx/kind"
+      version = "~> 0.11"
+    }
   }
 }
 
